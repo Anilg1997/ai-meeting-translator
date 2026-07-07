@@ -88,7 +88,7 @@ export interface ExtensionSettings {
 }
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
-  targetLanguage: "es",
+  targetLanguage: "te",
   sourceLanguage: "",
   enableTTS: false,
   overlayOpacity: 0.9,

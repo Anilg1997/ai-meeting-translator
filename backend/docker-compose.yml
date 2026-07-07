@@ -15,7 +15,7 @@ services:
       - WHISPER_DEVICE=cpu
       - WHISPER_COMPUTE_TYPE=int8
       - TRANSLATION_MODEL=nllb
-      - TARGET_LANG=spa_Latn
+      - TARGET_LANG=tel_Telu
       - TRANSLATION_DEVICE=cpu
       - TTS_ENGINE=piper
       - LOG_LEVEL=info

@@ -233,6 +233,7 @@ npm run build
 | Hindi | `hi` | `hin_Deva` |
 | Russian | `ru` | `rus_Cyrl` |
 | Italian | `it` | `ita_Latn` |
+| **Telugu** | **`te`** | **`tel_Telu`** |
 
 ---
 

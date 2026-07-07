@@ -15,6 +15,7 @@ const LANGUAGES = [
   { code: "hi", label: "Hindi" },
   { code: "ru", label: "Russian" },
   { code: "it", label: "Italian" },
+  { code: "te", label: "Telugu" },
 ];
 
 const PLATFORMS: {

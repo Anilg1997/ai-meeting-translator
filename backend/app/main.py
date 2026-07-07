@@ -77,6 +77,7 @@ async def list_languages():
             {"code": "hi", "name": "Hindi"},
             {"code": "ru", "name": "Russian"},
             {"code": "it", "name": "Italian"},
+            {"code": "te", "name": "Telugu"},
         ]
     }
 

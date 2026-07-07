@@ -13,6 +13,35 @@ from app.services.tts import TextToSpeechService
 
 logger = logging.getLogger(__name__)
 
+# ─── Language Code Mapping ───────────────────────────────────────────────────
+# Maps extension ISO 639-1 codes to NLLB FLORES-200 codes
+EXTENSION_TO_NLLB: dict[str, str] = {
+    "en": "eng_Latn",
+    "es": "spa_Latn",
+    "fr": "fra_Latn",
+    "de": "deu_Latn",
+    "pt": "por_Latn",
+    "ja": "jpn_Jpan",
+    "ko": "kor_Hang",
+    "zh": "zho_Hans",
+    "ar": "arb_Arab",
+    "hi": "hin_Deva",
+    "ru": "rus_Cyrl",
+    "it": "ita_Latn",
+    "te": "tel_Telu",
+}
+
+
+def map_language_code(code: str) -> str:
+    """Convert an extension ISO language code to the NLLB FLORES-200 format.
+
+    If the code is already in FLORES format (contains '_'), return as-is.
+    If the code is not found in the mapping, return it unchanged.
+    """
+    if "_" in code:
+        return code  # Already in FLORES format
+    return EXTENSION_TO_NLLB.get(code, code)
+
 
 class ConnectionManager:
     """Manages active WebSocket connections and their associated services."""
@@ -103,11 +132,11 @@ class ConnectionManager:
             init_data = await websocket.receive_text()
             control = json.loads(init_data)
             if control.get("type") == "INIT":
-                target_language = control["payload"].get(
-                    "targetLanguage", target_language
+                target_language = map_language_code(
+                    control["payload"].get("targetLanguage", target_language)
                 )
-                source_language = control["payload"].get(
-                    "sourceLanguage", source_language
+                source_language = map_language_code(
+                    control["payload"].get("sourceLanguage", source_language)
                 )
                 logger.info(
                     f"Session initialized: target={target_language}, "
