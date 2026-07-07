@@ -1,0 +1,35 @@
+# Web framework & ASGI server
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+websockets==14.1
+
+# Audio processing
+pydub==0.25.1
+numpy==2.1.0
+soundfile==0.12.1
+
+# Configuration & CLI
+python-dotenv==1.0.1
+click==8.1.7
+
+# ASR (Speech-to-Text) - using faster-whisper (CTranslate2 based)
+faster-whisper==1.1.0
+
+# Translation - using HuggingFace transformers with NLLB-200
+# PyTorch is required by transformers; install the CPU or CUDA variant as appropriate
+# For CPU only: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+transformers==4.44.0
+torch>=2.4.0
+sentencepiece==0.2.0
+protobuf==5.28.0
+
+# TTS (Text-to-Speech)
+piper-tts==1.2.0
+
+# Development
+pytest==8.3.0
+pytest-asyncio==0.24.0
+httpx==0.27.0
+
+# Audio format conversion
+ffmpeg-python==0.2.0

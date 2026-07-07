@@ -1,0 +1,10 @@
+/* Prevent the extension's overlay from interfering with the page layout */
+#ai-translator-overlay {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#ai-translator-overlay * {
+  pointer-events: auto;
+}
